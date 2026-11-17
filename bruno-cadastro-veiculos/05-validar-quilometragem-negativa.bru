@@ -1,0 +1,29 @@
+meta {
+  name: Validar Quilometragem Negativa
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/veiculos
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "placa": "ABC1D23",
+    "marca": "Toyota",
+    "modelo": "Corolla",
+    "quilometragem": -1
+  }
+}
+
+assert {
+  $res.status: 400
+}

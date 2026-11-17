@@ -1,0 +1,29 @@
+meta {
+  name: Validar Valor Nulo
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/veiculos
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "placa": "ABC1D23",
+    "marca": "Toyota",
+    "modelo": "Corolla",
+    "quilometragem": null
+  }
+}
+
+assert {
+  $res.status: 400
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Cadastrar Veículo
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/veiculos
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "placa": "ABC1D23",
+    "marca": "Toyota",
+    "modelo": "Corolla",
+    "quilometragem": 25000
+  }
+}
+
+assert {
+  $res.status: 201
+}

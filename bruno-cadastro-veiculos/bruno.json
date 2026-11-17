@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Cadastro de Veículos - Questão 06",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

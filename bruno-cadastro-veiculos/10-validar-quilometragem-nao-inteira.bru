@@ -1,0 +1,29 @@
+meta {
+  name: Validar Quilometragem Não Inteira
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/veiculos
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "placa": "ABC1D23",
+    "marca": "Toyota",
+    "modelo": "Corolla",
+    "quilometragem": "vinte mil"
+  }
+}
+
+assert {
+  $res.status: 400
+}

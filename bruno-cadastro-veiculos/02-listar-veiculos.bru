@@ -1,0 +1,19 @@
+meta {
+  name: Listar Veículos
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/veiculos
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  $res.status: 200
+}

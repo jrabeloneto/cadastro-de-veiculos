@@ -1,0 +1,19 @@
+meta {
+  name: Buscar Veículo por ID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/veiculos/{{veiculoId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  $res.status: 200
+}
