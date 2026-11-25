@@ -1,5 +1,7 @@
 package br.com.educacao.cadastro.de.veiculos.service;
 
+import br.com.educacao.cadastro.de.veiculos.transfer.VeiculoRequest;
+import br.com.educacao.cadastro.de.veiculos.transfer.VeiculoResponse;
 import br.com.educacao.cadastro.de.veiculos.domain.Veiculo;
 import br.com.educacao.cadastro.de.veiculos.exception.ResourceNotFoundException;
 import br.com.educacao.cadastro.de.veiculos.repository.VeiculoRepository;
@@ -16,35 +18,40 @@ public class VeiculoService {
         this.veiculoRepository = veiculoRepository;
     }
 
-    public Veiculo criar(Veiculo veiculo) {
-        veiculo.setId(null);
-        return veiculoRepository.save(veiculo);
+    public VeiculoResponse criar(VeiculoRequest dados) {
+        Veiculo salvo = veiculoRepository.save(dados.paraEntidade());
+        return VeiculoResponse.de(salvo);
     }
 
-    public List<Veiculo> listarTodos() {
-        return veiculoRepository.findAll();
+    public List<VeiculoResponse> listarTodos() {
+        return veiculoRepository.findAll().stream()
+                .map(VeiculoResponse::de)
+                .toList();
     }
 
-    public Veiculo buscarPorId(Long id) {
+    public VeiculoResponse buscarPorId(Long id) {
+        return VeiculoResponse.de(encontrarPorId(id));
+    }
+
+    public VeiculoResponse atualizar(Long id, VeiculoRequest dados) {
+        Veiculo existente = encontrarPorId(id);
+        existente.setPlaca(dados.placa());
+        existente.setMarca(dados.marca());
+        existente.setModelo(dados.modelo());
+        existente.setQuilometragem(dados.quilometragem());
+
+        Veiculo atualizado = veiculoRepository.save(existente);
+        return VeiculoResponse.de(atualizado);
+    }
+
+    public void excluir(Long id) {
+        veiculoRepository.delete(encontrarPorId(id));
+    }
+
+    private Veiculo encontrarPorId(Long id) {
         return veiculoRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Veículo não encontrado com o ID: " + id
                 ));
-    }
-
-    public Veiculo atualizar(Long id, Veiculo dadosAtualizados) {
-        Veiculo veiculoExistente = buscarPorId(id);
-
-        veiculoExistente.setPlaca(dadosAtualizados.getPlaca());
-        veiculoExistente.setMarca(dadosAtualizados.getMarca());
-        veiculoExistente.setModelo(dadosAtualizados.getModelo());
-        veiculoExistente.setQuilometragem(dadosAtualizados.getQuilometragem());
-
-        return veiculoRepository.save(veiculoExistente);
-    }
-
-    public void excluir(Long id) {
-        Veiculo veiculo = buscarPorId(id);
-        veiculoRepository.delete(veiculo);
     }
 }

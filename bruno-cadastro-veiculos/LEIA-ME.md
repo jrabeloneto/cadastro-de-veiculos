@@ -1,13 +1,19 @@
-# Bruno — Cadastro de Veículos (Questão 06)
+# Bruno — Cadastro de Veículos
 
-## Importar e executar
-1. No Bruno, use **Open Collection** e selecione esta pasta.
-2. Selecione o ambiente **local**. Ele aponta para `http://localhost:8080`.
-3. Inicie o Spring Boot antes de enviar as requisições.
-4. Execute `01-cadastrar-veiculo` e copie o `id` da resposta.
-5. Atualize `veiculoId` em `environments/local.bru` com o ID real e salve o ambiente.
-6. Execute as requisições 02–06. A requisição 07 consulta o mesmo ID depois da exclusão e deve retornar 404.
+Esta coleção contém somente as cinco operações CRUD principais:
 
-O valor inicial `0` é apenas um marcador para evitar que as requisições usem acidentalmente o ID de outro registro. Os casos 08–10 são independentes e devem retornar 400.
+1. `POST /veiculos` — cadastrar um veículo.
+2. `GET /veiculos` — listar os veículos cadastrados.
+3. `GET /veiculos/{id}` — buscar um veículo pelo ID.
+4. `PUT /veiculos/{id}` — atualizar um veículo.
+5. `DELETE /veiculos/{id}` — excluir um veículo.
 
-Cada requisição contém uma asserção de status esperado; o resultado deve ser conferido ao executar a coleção contra a API local.
+## Como executar
+
+1. No Bruno, abra esta pasta como uma coleção e selecione o ambiente `local`.
+2. Inicie a aplicação Spring Boot. O ambiente usa `http://localhost:8080`.
+3. Execute `01-cadastrar-veiculo` e copie o `id` retornado.
+4. Abra `environments/local.bru`, substitua o valor de `veiculoId` pelo ID copiado e salve.
+5. Execute a listagem e, em seguida, a busca por ID e a atualização. Execute a exclusão por último, pois ela remove o registro.
+
+Se cadastrar outro veículo, atualize `veiculoId` com o novo ID antes de buscar, atualizar ou excluir.
